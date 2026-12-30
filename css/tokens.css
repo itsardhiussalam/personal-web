@@ -1,0 +1,32 @@
+:root {
+  /* Palette */
+  --bg-base: #0D0C0B;
+  --bg-surface: #161412;
+  --bg-atmosphere: #1E2228;
+  --bg-memento: #080807;
+
+  --text-primary: #EAE4D8;
+  --text-secondary: #A39B8B;
+
+  --color-primary: #C8A464;
+  --color-secondary: #1E2228;
+  --color-accent: #C8A464;
+
+  --border-subtle: rgba(200, 164, 100, 0.22);
+  --border-strong: rgba(200, 164, 100, 0.65);
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Kartu Miring Hero (atur di sini) */
+  --card-tilt: 14deg;
+  --card-expand-speed: 0.45s;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
