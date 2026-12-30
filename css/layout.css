@@ -1,0 +1,826 @@
+/* =========================================
+   GLASS NAVBAR
+   ========================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 80;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(13, 12, 11, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--border-subtle);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.nav__brand-mark {
+  color: var(--color-primary);
+  margin-right: 0.2rem;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav__links a {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding-block: 0.25rem;
+  transition: color 0.25s ease;
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible {
+  color: var(--text-primary);
+}
+
+.nav__links a:hover::after,
+.nav__links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.nav__toggle:hover {
+  border-color: var(--border-strong);
+}
+
+.nav__toggle span {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--text-primary);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav__toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .nav {
+    height: 4rem;
+  }
+
+  .nav__toggle {
+    display: flex;
+    z-index: 82;
+  }
+
+  .nav__links {
+    position: fixed;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0.75rem 1.25rem 1.5rem;
+    background: rgba(13, 12, 11, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  .nav__links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav__links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav__links a {
+    display: block;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid rgba(200, 164, 100, 0.08);
+  }
+
+  .nav__links li:last-child a {
+    border-bottom: none;
+  }
+
+  .nav__links a::after {
+    display: none;
+  }
+}
+
+/* =========================================
+   01. HERO
+   ========================================= */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: clamp(5.75rem, 9vw, 7.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 72% 54% at 50% 48%, rgba(30, 34, 40, 0.78) 0%, rgba(13, 12, 11, 0.92) 68%, var(--bg-base) 100%);
+}
+
+/* Eclipse Halo */
+.hero__halo {
+  position: absolute;
+  top: clamp(11rem, 22vh, 14rem);
+  left: 50%;
+  width: clamp(270px, 38vw, 520px);
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(200, 164, 100, 0.18);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(200, 164, 100, 0.14) 0%,
+    rgba(200, 164, 100, 0.06) 46%,
+    rgba(30, 34, 40, 0.08) 64%,
+    transparent 74%
+  );
+  box-shadow:
+    0 0 90px rgba(200, 164, 100, 0.12),
+    inset 0 0 60px rgba(200, 164, 100, 0.06);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Birds (flipped horizontally to align with statue gaze) */
+.hero__birds {
+  position: absolute;
+  top: clamp(4.5rem, 9vw, 7rem);
+  left: clamp(2%, 10vw, 15%);
+  width: clamp(170px, 23vw, 310px);
+  height: auto;
+  transform: scaleX(-1);
+  translate: 0 var(--parallax-y, 0px);
+  opacity: 0.48;
+  filter: brightness(0.75) sepia(0.24) saturate(0.55);
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Corinthian Pillars flanking Hero */
+.hero__pillar {
+  position: absolute;
+  bottom: 0;
+  height: clamp(480px, 84vh, 880px);
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  translate: 0 var(--parallax-y, 0px);
+  opacity: 0.62;
+  filter: brightness(0.42) contrast(1.06) sepia(0.28) saturate(0.6);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__pillar--left {
+  left: clamp(-5.5rem, -2vw, -0.5rem);
+}
+
+.hero__pillar--right {
+  right: clamp(-5.5rem, -2vw, -0.5rem);
+  transform: scaleX(-1);
+}
+
+/* Hero Content */
+.hero__inner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 4.8vw, 3.85rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 24px rgba(13, 12, 11, 0.75);
+}
+
+.hero__subtitle {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.75vw, 1.32rem);
+  color: var(--text-secondary);
+  max-width: 52ch;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+/* Hero Stage: Left Gate | Statue | Right Gate */
+.hero__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(210px, 260px) minmax(260px, 410px) minmax(210px, 260px);
+  align-items: start;
+  justify-content: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  width: 100%;
+  max-width: 1040px;
+  margin-top: auto;
+  z-index: 6;
+}
+
+.gate-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-top: clamp(2rem, 5vw, 4.75rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+  position: relative;
+  z-index: 8;
+  text-align: left;
+}
+
+.hero__statue-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__statue {
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  filter: brightness(0.92) contrast(1.06);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+/* Full-bleed Cloud Transition */
+.cloud-transition.hero__cloud {
+  position: relative;
+  z-index: 7;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(140px, 21vw, 290px);
+  object-fit: cover;
+  object-position: center 22%;
+  margin-top: clamp(-8.5rem, -10vw, -4.5rem);
+  filter: brightness(0.32) contrast(1.08) sepia(0.22) saturate(0.5);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hero Responsive: 1024px */
+@media (max-width: 1120px) {
+  .hero__stage {
+    grid-template-columns: minmax(190px, 235px) minmax(240px, 340px) minmax(190px, 235px);
+    gap: 1.25rem;
+  }
+
+  .hero__pillar {
+    opacity: 0.42;
+    height: clamp(420px, 74vh, 720px);
+  }
+
+  .hero__pillar--left {
+    left: -4.5rem;
+  }
+
+  .hero__pillar--right {
+    right: -4.5rem;
+  }
+}
+
+/* Hero Responsive: Mobile / Tablet (<= 900px) */
+@media (max-width: 900px) {
+  .hero__halo {
+    top: 10.5rem;
+    width: clamp(240px, 68vw, 380px);
+  }
+
+  .hero__birds {
+    top: 4.75rem;
+    left: 2%;
+    width: clamp(120px, 34vw, 200px);
+    opacity: 0.35;
+  }
+
+  .hero__pillar {
+    opacity: 0.22;
+    height: clamp(320px, 52vh, 520px);
+  }
+
+  .hero__pillar--left {
+    left: -4.25rem;
+  }
+
+  .hero__pillar--right {
+    right: -4.25rem;
+  }
+
+  .hero__stage {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 640px;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero__statue-wrap {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .hero__statue {
+    max-width: 300px;
+  }
+
+  .gate-col {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .gate-col--left {
+    order: 2;
+  }
+
+  .gate-col--right {
+    order: 3;
+  }
+
+  .cloud-transition.hero__cloud {
+    margin-top: -3.5rem;
+    height: clamp(120px, 24vw, 190px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__stage {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .hero__statue {
+    max-width: 260px;
+  }
+
+  .hero__pillar {
+    opacity: 0.14;
+  }
+}
+
+/* =========================================
+   SECTIONS BASE
+   ========================================= */
+.section {
+  position: relative;
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  overflow-x: clip;
+}
+
+.section--atmosphere {
+  background: linear-gradient(
+    180deg,
+    var(--bg-atmosphere) 0%,
+    rgba(22, 20, 18, 0.96) 58%,
+    var(--bg-base) 100%
+  );
+}
+
+.section--surface {
+  background-color: var(--bg-surface);
+  border-block: 1px solid rgba(200, 164, 100, 0.08);
+}
+
+/* =========================================
+   02. PROLOG
+   ========================================= */
+.prolog__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.prolog__quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.32rem, 2.2vw, 1.75rem);
+  line-height: 1.48;
+  color: var(--text-primary);
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-primary);
+  margin-top: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.prolog__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.prolog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.prolog__body p {
+  font-size: clamp(0.96rem, 1.15vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 860px) {
+  .prolog__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* =========================================
+   03. TIGA PILAR (+ Ionic Pillars)
+   ========================================= */
+.section--pillars {
+  background-color: var(--bg-base);
+}
+
+.section--pillars .container {
+  position: relative;
+  z-index: 2;
+}
+
+.section-pillar {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  height: min(92%, 680px);
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0.52;
+  filter: brightness(0.36) contrast(1.06) sepia(0.26) saturate(0.6);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-pillar--left {
+  left: clamp(-4rem, -1.5vw, 0.5rem);
+}
+
+.section-pillar--right {
+  right: clamp(-4rem, -1.5vw, 0.5rem);
+  transform: scaleX(-1);
+}
+
+.pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .section-pillar {
+    opacity: 0.28;
+  }
+}
+
+@media (max-width: 900px) {
+  .pillars__grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .section-pillar {
+    opacity: 0.14;
+  }
+}
+
+/* =========================================
+   04. ARSIP KARYA (Projects Grid)
+   ========================================= */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   06. MEMENTO MORI
+   ========================================= */
+.section--memento {
+  background: radial-gradient(
+    ellipse 64% 58% at 50% 62%,
+    rgba(30, 34, 40, 0.45) 0%,
+    var(--bg-memento) 74%
+  );
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.memento__halo {
+  position: absolute;
+  bottom: clamp(4rem, 11vw, 8.5rem);
+  left: 50%;
+  width: clamp(240px, 34vw, 440px);
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(200, 164, 100, 0.16);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(200, 164, 100, 0.12) 0%,
+    rgba(200, 164, 100, 0.04) 50%,
+    transparent 74%
+  );
+  box-shadow: 0 0 80px rgba(200, 164, 100, 0.1);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.memento__birds {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 3.5rem);
+  right: clamp(2%, 9vw, 14%);
+  width: clamp(120px, 16vw, 220px);
+  height: auto;
+  opacity: 0.28;
+  filter: brightness(0.75) sepia(0.22) saturate(0.5);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.memento__content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.memento__text {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.08rem, 1.6vw, 1.28rem);
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 56ch;
+  margin: 1.1rem auto 0;
+}
+
+/* Skull & Dried Leaves: NO mask, flush at bottom edge */
+.memento__skull-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.memento__skull {
+  width: min(360px, 78vw);
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.site-footer {
+  background-color: var(--bg-memento);
+  border-top: 1px solid rgba(200, 164, 100, 0.16);
+  padding-block: 1.5rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.site-footer__mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--color-primary);
+}
+
+@media (max-width: 480px) {
+  .site-footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   MODAL INNER CONTENT
+   ========================================= */
+.modal__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+  padding-right: 2rem;
+}
+
+.modal__num {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: rgba(200, 164, 100, 0.65);
+  letter-spacing: 0.08em;
+}
+
+.modal__status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  margin-bottom: 0.9rem;
+}
+
+.modal__summary {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.modal__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.65rem;
+}
+
+.modal__features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal__features li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.modal__features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 5px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.modal__stack {
+  margin-bottom: 1.75rem;
+}
+
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal__link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.68rem 1.3rem;
+  border: 1px solid var(--border-strong);
+  color: var(--bg-base);
+  background-color: var(--color-primary);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.modal__link:hover {
+  background-color: transparent;
+  color: var(--color-primary);
+}
