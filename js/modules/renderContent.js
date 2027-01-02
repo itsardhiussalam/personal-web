@@ -185,7 +185,17 @@ function renderSocials() {
     const a = document.createElement('a');
     a.className = 'social-link';
     a.href = social.href;
-    a.textContent = social.label;
+
+    const label = document.createElement('span');
+    label.className = 'social-link__label';
+    label.textContent = social.label;
+
+    const arrow = document.createElement('span');
+    arrow.className = 'social-link__arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+
+    a.append(label, arrow);
 
     if (social.href.startsWith('http://') || social.href.startsWith('https://')) {
       a.target = '_blank';
