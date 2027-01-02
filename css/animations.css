@@ -4,21 +4,33 @@
 @keyframes haloPulse {
   0%,
   100% {
-    opacity: 0.78;
-    scale: 1;
+    opacity: 0.85;
+    scale: 0.99;
   }
   50% {
     opacity: 1;
-    scale: 1.045;
+    scale: 1.01;
+  }
+}
+
+@keyframes heroHaloBreath {
+  0%,
+  100% {
+    opacity: 0.86;
+    scale: 0.992;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.012;
   }
 }
 
 .hero__halo {
-  animation: haloPulse 9s ease-in-out infinite;
+  animation: heroHaloBreath 12s ease-in-out infinite;
 }
 
-.memento__halo {
-  animation: haloPulse 11s ease-in-out infinite;
+.hero__halo {
+  animation: heroHaloBreath 6.5s ease-in-out infinite;
 }
 
 /* =========================================
@@ -46,16 +58,17 @@
     scroll-behavior: auto;
   }
 
-  .hero__halo,
-  .memento__halo {
-    animation: none;
-  }
-
   .reveal {
     opacity: 1;
     translate: none;
     transition: none;
     will-change: auto;
+  }
+
+  .hero__halo {
+    animation: none;
+    scale: 1;
+    opacity: 1;
   }
 
   *,

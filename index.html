@@ -30,8 +30,21 @@
   <!-- Glass Navbar -->
   <header class="site-header" id="siteHeader">
     <nav class="nav container" aria-label="Navigasi utama">
-      <a href="#hero" class="nav__brand">
-        <span class="nav__brand-mark">I.</span> ADLI
+      <a href="#hero" class="nav__brand" aria-label="Web Profile — Adli Ardhius Salam">
+        <svg
+          class="nav__brand-crest"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M10 1.5L18.5 10L10 18.5L1.5 10L10 1.5Z" stroke="currentColor" stroke-width="1" />
+          <path d="M10 5.5L14.5 10L10 14.5L5.5 10L10 5.5Z" stroke="currentColor" stroke-width="0.75" opacity="0.65" />
+          <circle cx="10" cy="10" r="1.2" fill="currentColor" />
+        </svg>
+        <span class="nav__brand-label">WEB PROFILE</span>
       </a>
       <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
         <span></span><span></span>
@@ -49,8 +62,6 @@
   <main>
     <!-- 01. HERO -->
     <section class="hero" id="hero">
-      <div class="hero__halo" aria-hidden="true"></div>
-
       <!-- Burung (di-flip ke kiri atas searah tatapan patung) -->
       <img
         src="./assets/img/birds-02.webp"
@@ -86,6 +97,7 @@
           <div class="gate-col gate-col--left" id="gateLeft"></div>
 
           <div class="hero__statue-wrap">
+            <div class="hero__halo" aria-hidden="true"></div>
             <img
               src="./assets/img/statue-hero.webp"
               alt="Patung marmer Adli Ardhius Salam"
@@ -108,6 +120,20 @@
 
     <!-- 02. PROLOG / ABOUT -->
     <section class="section section--atmosphere" id="prolog">
+      <img
+        src="./assets/img/cloud-puff.webp"
+        alt=""
+        class="prolog__cloud prolog__cloud--top"
+        loading="lazy"
+        aria-hidden="true"
+      />
+      <img
+        src="./assets/img/cloud-puff.webp"
+        alt=""
+        class="prolog__cloud prolog__cloud--bottom"
+        loading="lazy"
+        aria-hidden="true"
+      />
       <div class="container prolog__grid reveal">
         <div class="prolog__aside">
           <p class="eyebrow">II — PROLOG</p>
@@ -161,7 +187,7 @@
     <section class="section" id="jejak">
       <div class="container reveal">
         <div class="section__head">
-          <p class="eyebrow">V — JEJAK &amp; KRONIK</p>
+          <p class="eyebrow">V — JEJAK &amp; RIWAYAT</p>
           <h2 class="section__title">Pendidikan, Pengalaman &amp; Organisasi</h2>
         </div>
         <div class="timeline" id="journeyTimeline"></div>
@@ -170,41 +196,49 @@
 
     <!-- 06. MEMENTO MORI & KONTAK -->
     <section class="section section--memento" id="memento">
-      <div class="memento__halo" aria-hidden="true"></div>
-      <img
-        src="./assets/img/birds-01.webp"
-        alt=""
-        class="memento__birds"
-        loading="lazy"
-        aria-hidden="true"
-      />
+      <div class="container memento__grid reveal">
+        <div class="memento__content">
+          <p class="eyebrow">VI — KONTAK</p>
+          <h2 class="section__title">Mari Berkolaborasi, Membangun yang Berarti</h2>
+          <p class="memento__text">
+            Karena waktu tak pernah berlebih, saya memilih menjaga mutu dari setiap sistem yang dibangun dan setiap diskusi yang dijalani. Bila Anda punya gagasan, proyek, atau topik yang bisa dibedah bersama—mari terhubung.
+          </p>
 
-      <div class="container memento__content reveal">
-        <p class="eyebrow">VI — MEMENTO MORI</p>
-        <h2 class="section__title">Waktu Terbatas, Karya Bermakna</h2>
-        <p class="memento__text">
-          Mengingat keterbatasan waktu bukan untuk takut, melainkan agar setiap baris kode dan keputusan hidup dikerjakan dengan sadar.
-        </p>
+          <div class="social-links" id="socialLinks"></div>
+        </div>
 
-        <div class="social-links" id="socialLinks"></div>
-      </div>
-
-      <!-- Daun kering tampil utuh, rata di tepi bawah -->
-      <div class="memento__skull-wrap">
-        <img
-          src="./assets/img/memento-skull.webp"
-          alt="Ilustrasi tengkorak marmer dengan retakan emas kintsugi dan daun salam"
-          class="memento__skull"
-          loading="lazy"
-        />
+        <!-- Daun kering tampil utuh, rata di tepi bawah -->
+        <div class="memento__skull-wrap">
+          <img
+            src="./assets/img/birds-02.webp"
+            alt=""
+            class="memento__bird memento__bird--bottom-left"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <img
+            src="./assets/img/birds-01.webp"
+            alt=""
+            class="memento__bird memento__bird--top-right"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <div class="memento__halo" aria-hidden="true"></div>
+          <img
+            src="./assets/img/memento-skull.webp"
+            alt="Ilustrasi tengkorak marmer dengan retakan emas kintsugi dan daun salam"
+            class="memento__skull"
+            loading="lazy"
+          />
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <span>© 2026 Adli Ardhius Salam</span>
-      <span class="site-footer__mono">VII · FINIS</span>
+      <span>© 2027 Adli Ardhius Salam</span>
+      <span class="site-footer__mono">Memento Mori</span>
     </div>
   </footer>
 

@@ -73,7 +73,7 @@ export const siteData = {
         'Pencatatan dan pengelolaan jurnal transaksi aset',
         'Modal detail transaksi dan notifikasi interaktif',
       ],
-      stack: ['JavaScript', 'Express.js', 'Prisma ORM', 'MySQL', 'CSS Glassmorphism'],
+      stack: ['JavaScript', 'Express.js', 'Prisma ORM', 'MySQL', 'Glassmorphism'],
       repo: 'https://github.com/itsardhiussalam',
     },
     {
